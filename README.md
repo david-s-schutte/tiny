@@ -1,2 +1,2 @@
 # tiny
-Virtual pet game built within pico-8 
+Pet project built within pico-8 
