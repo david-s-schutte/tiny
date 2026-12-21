@@ -83,37 +83,24 @@ function player_update(dt)
 
 --	drive_player(btn(⬆️), 1)
 --	drive_player(btn(⬇️), -1)
-	if btnp(⬇️) then
+	if btnp(⬇️) and abs(p_speed) < 0.1 then
 		p_gear *= -1
-		printh("gear changed")
-	end
-	
-	if btn(⬆️) then
-		printh("accelertating")
+	elseif btn(⬆️) and not btn(❎) then
 		if abs(p_speed) < speed_cap then
 			p_speed += accel * dt * p_gear
 		end
 	else
-	printh(
-	abs(p_speed))
-		if abs(p_speed) > 0 then
+		if abs(p_speed) > 0.1 then
 			p_speed -= deccel * dt * p_gear
+		else
+			p_speed = 0
 		end
-	end
-	
---	if btn(⬇️) then
---		if abs(p_speed) < speed_cap then
---			p_speed -= accel * dt
---		end
---	else
---		if p_speed < 0 then
---			p_speed += deccel * dt
---		end
---	end
-	
+	end	
 	
 	if btn(❎) then
-		p_speed -= 0
+		if abs(p_speed) > 0.1 then
+			p_speed -= deccel * p_gear
+		end
 	end
 	
 	if abs(p_speed) > 0.2 then
